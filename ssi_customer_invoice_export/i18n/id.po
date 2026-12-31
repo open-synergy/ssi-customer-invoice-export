@@ -7,12 +7,87 @@ msgstr ""
 "Project-Id-Version: Odoo Server 14.0\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"Language-Team: Indonesian <https://tutur.undagi.io/projects/ssi-customer-"
+"invoice-export-14/ssi_customer_invoice_export/id/>\n"
+"Language: id\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"Language: id\n"
+
+#. module: ssi_customer_invoice_export
+#: code:addons/ssi_customer_invoice_export/models/customer_invoice_export.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Confirming customer invoice export\n"
+"Database ID: %s\n"
+"Problem: Invoices is filled but Summary is empty, so no export file can be "
+"generated\n"
+"Solution: Click Reload (or Populate) on the Invoice Lines tab to rebuild "
+"Invoice Lines\n"
+"and Summary; if Summary stays empty, no line of the selected invoices "
+"matches the Type's\n"
+"product criteria\n"
+msgstr ""
+
+#. module: ssi_customer_invoice_export
+#: code:addons/ssi_customer_invoice_export/models/customer_invoice_export.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Confirming customer invoice export\n"
+"Database ID: %s\n"
+"Problem: Summary references invoice(s) not in Invoices: %s\n"
+"Solution: Click Populate to rebuild Invoice Lines and Summary from the "
+"current Invoices\n"
+msgstr ""
+
+#. module: ssi_customer_invoice_export
+#: code:addons/ssi_customer_invoice_export/models/customer_invoice_export.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Generating customer invoice export file\n"
+"Database ID: %s\n"
+"Problem: No summary rows to export\n"
+"Solution: Populate the document with qualifying invoices before queueing to "
+"done\n"
+msgstr ""
+
+#. module: ssi_customer_invoice_export
+#: code:addons/ssi_customer_invoice_export/models/customer_invoice_export.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Recreating customer invoice export file\n"
+"Database ID: %s\n"
+"Problem: Document status is not Done (current status: %s)\n"
+"Solution: This action is only available once the document has reached Done\n"
+msgstr ""
+
+#. module: ssi_customer_invoice_export
+#: code:addons/ssi_customer_invoice_export/models/customer_invoice_export.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Running export parser code\n"
+"Database ID: %s\n"
+"Problem: Parser code did not set `result` to a list of rows\n"
+"Solution: Fix the Parser Python Code on Type '%s' to assign a list of rows "
+"to `result`\n"
+msgstr ""
+
+#. module: ssi_customer_invoice_export
+#: code:addons/ssi_customer_invoice_export/models/customer_invoice_export.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Running export parser code\n"
+"Database ID: %s\n"
+"Problem: Parser code raised an error: %s\n"
+"Solution: Fix the Parser Python Code on Type '%s', then retry the queue job\n"
+msgstr ""
 
 #. module: ssi_customer_invoice_export
 #: model:ir.model.fields,field_description:ssi_customer_invoice_export.field_customer_invoice_export__name
@@ -385,8 +460,8 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_customer_invoice_export.field_customer_invoice_export_type__grouping_method
 msgid ""
 "Determines what one summary row -- and therefore one row of the exported "
-"file -- represents. One Row per Invoice: each qualifying invoice becomes its"
-" own row. One Row per Partner: all qualifying invoices of the same partner "
+"file -- represents. One Row per Invoice: each qualifying invoice becomes its "
+"own row. One Row per Partner: all qualifying invoices of the same partner "
 "are merged into a single row, as required by bank formats keyed on a per-"
 "customer virtual account."
 msgstr ""
@@ -409,25 +484,24 @@ msgstr ""
 #. module: ssi_customer_invoice_export
 #: model:ir.model.fields,help:ssi_customer_invoice_export.field_customer_invoice_export_type__receivable_account_domain
 msgid ""
-"Domain expression evaluated against account.account to determine the allowed"
-" receivable accounts. Used when Receivable Account Selection Method = "
-"Domain. Unlike the other criteria this does not default to every record, "
-"because summing the residual of non-receivable journal items would be "
-"meaningless."
+"Domain expression evaluated against account.account to determine the allowed "
+"receivable accounts. Used when Receivable Account Selection Method = Domain. "
+"Unlike the other criteria this does not default to every record, because "
+"summing the residual of non-receivable journal items would be meaningless."
 msgstr ""
 
 #. module: ssi_customer_invoice_export
 #: model:ir.model.fields,help:ssi_customer_invoice_export.field_customer_invoice_export_type__journal_domain
 msgid ""
-"Domain expression evaluated against account.journal to determine the allowed"
-" journals. Used when Journal Selection Method = Domain."
+"Domain expression evaluated against account.journal to determine the allowed "
+"journals. Used when Journal Selection Method = Domain."
 msgstr ""
 
 #. module: ssi_customer_invoice_export
 #: model:ir.model.fields,help:ssi_customer_invoice_export.field_customer_invoice_export_type__product_domain
 msgid ""
-"Domain expression evaluated against product.product to determine the allowed"
-" products. Used when Product Selection Method = Domain."
+"Domain expression evaluated against product.product to determine the allowed "
+"products. Used when Product Selection Method = Domain."
 msgstr ""
 
 #. module: ssi_customer_invoice_export
@@ -476,8 +550,8 @@ msgstr ""
 #. module: ssi_customer_invoice_export
 #: model:ir.model.fields,help:ssi_customer_invoice_export.field_customer_invoice_export_type__default_output_format
 msgid ""
-"File format automatically proposed on a new Customer Invoice Export document"
-" created with this type."
+"File format automatically proposed on a new Customer Invoice Export document "
+"created with this type."
 msgstr ""
 
 #. module: ssi_customer_invoice_export
@@ -650,9 +724,9 @@ msgstr ""
 #. module: ssi_customer_invoice_export
 #: model:ir.model.fields,help:ssi_customer_invoice_export.field_customer_invoice_export__date_start
 msgid ""
-"Lower bound (inclusive) on the accounting date (account.move 'date') used to"
-" auto-select invoices. Leave empty together with Date End to select invoices"
-" regardless of date."
+"Lower bound (inclusive) on the accounting date (account.move 'date') used to "
+"auto-select invoices. Leave empty together with Date End to select invoices "
+"regardless of date."
 msgstr ""
 
 #. module: ssi_customer_invoice_export
@@ -742,8 +816,8 @@ msgstr ""
 #. module: ssi_customer_invoice_export
 #: model:ir.model.fields,help:ssi_customer_invoice_export.field_customer_invoice_export_type__receivable_account_selection_method
 msgid ""
-"Method used to determine which accounts count as receivable when reading the"
-" outstanding amount of the selected invoices."
+"Method used to determine which accounts count as receivable when reading the "
+"outstanding amount of the selected invoices."
 msgstr ""
 
 #. module: ssi_customer_invoice_export
@@ -882,8 +956,8 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_customer_invoice_export.field_customer_invoice_export_summary__amount_residual
 msgid ""
 "Outstanding amount still due on this row's invoice(s), read from their "
-"receivable journal items instead of their invoice lines. Unlike Amount Total"
-" this is net of everything reconciled against the receivable -- payments as "
+"receivable journal items instead of their invoice lines. Unlike Amount Total "
+"this is net of everything reconciled against the receivable -- payments as "
 "well as scholarship, fee waiver and promotion deductions. Use it in the "
 "Parser Python Code when the bank must be billed the amount actually still "
 "owed."
@@ -995,7 +1069,8 @@ msgstr ""
 #. module: ssi_customer_invoice_export
 #: model:ir.model.fields,help:ssi_customer_invoice_export.field_customer_invoice_export_type__parser_python_code
 msgid ""
-"Python code that must set the `result` variable to a list of rows (each row a list of cell values) to be written to the export file.\n"
+"Python code that must set the `result` variable to a list of rows (each row "
+"a list of cell values) to be written to the export file.\n"
 "\n"
 "Available in the local scope:\n"
 "* env -- the Odoo environment\n"
@@ -1016,8 +1091,7 @@ msgstr ""
 #: model:ir.model.fields,help:ssi_customer_invoice_export.field_customer_invoice_export_type__receivable_account_python_code
 msgid ""
 "Python code that must set the `result` variable to a recordset of "
-"account.account. Used when Receivable Account Selection Method = Python "
-"Code."
+"account.account. Used when Receivable Account Selection Method = Python Code."
 msgstr ""
 
 #. module: ssi_customer_invoice_export
@@ -1129,8 +1203,8 @@ msgstr ""
 #. module: ssi_customer_invoice_export
 #: model:ir.model.fields,help:ssi_customer_invoice_export.field_customer_invoice_export_type__txt_field_separator
 msgid ""
-"Separator inserted between cell values when writing a TXT export file. Leave"
-" empty to concatenate cells without a separator (fixed-width style)."
+"Separator inserted between cell values when writing a TXT export file. Leave "
+"empty to concatenate cells without a separator (fixed-width style)."
 msgstr ""
 
 #. module: ssi_customer_invoice_export
@@ -1170,8 +1244,7 @@ msgstr ""
 
 #. module: ssi_customer_invoice_export
 #: model:ir.model.fields,help:ssi_customer_invoice_export.field_customer_invoice_export_summary__line_ids
-msgid ""
-"Subset of the invoice's lines that matched the Type's product criteria."
+msgid "Subset of the invoice's lines that matched the Type's product criteria."
 msgstr ""
 
 #. module: ssi_customer_invoice_export
@@ -1240,7 +1313,8 @@ msgid ""
 "* Leave '/' to automatically generate number\n"
 "* Change '/' into any number/identifier to manually assign number.\n"
 "  Manual number assignment can be done in 'Draft' state\n"
-"  Only user with 'Can Manualy Assign Number' policy can manually assign number.\n"
+"  Only user with 'Can Manualy Assign Number' policy can manually assign "
+"number.\n"
 "* Transaction with number other than '/' can not be deleted."
 msgstr ""
 
@@ -1281,8 +1355,8 @@ msgstr ""
 #. module: ssi_customer_invoice_export
 #: model:ir.model.fields,help:ssi_customer_invoice_export.field_customer_invoice_export__date_end
 msgid ""
-"Upper bound (inclusive) on the accounting date (account.move 'date') used to"
-" auto-select invoices. Leave empty together with Date Start to select "
+"Upper bound (inclusive) on the accounting date (account.move 'date') used to "
+"auto-select invoices. Leave empty together with Date Start to select "
 "invoices regardless of date."
 msgstr ""
 
