@@ -1,9 +1,9 @@
 # Confirm Customer Invoice Export
 
-> **Module:** ssi*customer_invoice_export\
+> **Module:** `ssi_customer_invoice_export`\
 > **Model:** `customer_invoice_export`\
 > **Menu:** Financial Accounting > Account Receivable > Customer Invoice Exports\
-> **Actor:** user in group \_Customer Invoice Export — User*\
+> **Actor:** user in group \_Customer Invoice Export — User\*\
 > **State:** `draft` → `confirm`\
 > **Requires:** `01-create`
 

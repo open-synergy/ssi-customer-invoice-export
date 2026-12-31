@@ -608,15 +608,18 @@ class CustomerInvoiceExport(models.Model):  # pylint: disable=too-few-public-met
             return
 
         if not self.summary_ids:
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Generating customer invoice export file
 Database ID: %s
 Problem: No summary rows to export
 Solution: Populate the document with qualifying invoices before queueing to done
-""" % (
-                self.id,
+"""
+                )
+                % (self.id,)
             )
-            raise UserError(_(error_message))
+            raise UserError(error_message)
 
         rows = self._run_parser()
         output = self._render_output(rows)
@@ -660,29 +663,39 @@ Solution: Populate the document with qualifying invoices before queueing to done
             )
             result = localdict["result"]
         except Exception as error:
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Running export parser code
 Database ID: %s
 Problem: Parser code raised an error: %s
 Solution: Fix the Parser Python Code on Type '%s', then retry the queue job
-""" % (
-                self.id,
-                error,
-                ptype.display_name,
+"""
+                )
+                % (
+                    self.id,
+                    error,
+                    ptype.display_name,
+                )
             )
-            raise UserError(_(error_message)) from error
+            raise UserError(error_message) from error
 
         if not isinstance(result, list):
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Running export parser code
 Database ID: %s
 Problem: Parser code did not set `result` to a list of rows
 Solution: Fix the Parser Python Code on Type '%s' to assign a list of rows to `result`
-""" % (
-                self.id,
-                ptype.display_name,
+"""
+                )
+                % (
+                    self.id,
+                    ptype.display_name,
+                )
             )
-            raise UserError(_(error_message))
+            raise UserError(error_message)
 
         return result
 
@@ -836,16 +849,21 @@ Solution: Fix the Parser Python Code on Type '%s' to assign a list of rows to `r
         """
         self.ensure_one()
         if self.state != "done":
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Recreating customer invoice export file
 Database ID: %s
 Problem: Document status is not Done (current status: %s)
 Solution: This action is only available once the document has reached Done
-""" % (
-                self.id,
-                self.state,
+"""
+                )
+                % (
+                    self.id,
+                    self.state,
+                )
             )
-            raise UserError(_(error_message))
+            raise UserError(error_message)
         self._generate_export_file(force=True)
 
     # -------------------------------------------------------------------
@@ -866,16 +884,21 @@ Solution: This action is only available once the document has reached Done
         self.ensure_one()
         stray_moves = self.summary_ids.mapped("move_ids") - self.move_ids
         if stray_moves:
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Confirming customer invoice export
 Database ID: %s
 Problem: Summary references invoice(s) not in Invoices: %s
 Solution: Click Populate to rebuild Invoice Lines and Summary from the current Invoices
-""" % (
-                self.id,
-                ", ".join(stray_moves.mapped("name")),
+"""
+                )
+                % (
+                    self.id,
+                    ", ".join(stray_moves.mapped("name")),
+                )
             )
-            raise UserError(_(error_message))
+            raise UserError(error_message)
 
     @ssi_decorator.pre_confirm_check()
     def _02_check_summary_not_empty(self):
@@ -894,17 +917,20 @@ Solution: Click Populate to rebuild Invoice Lines and Summary from the current I
         """
         self.ensure_one()
         if self.move_ids and not self.summary_ids:
-            error_message = """
+            error_message = (
+                _(
+                    """
 Context: Confirming customer invoice export
 Database ID: %s
 Problem: Invoices is filled but Summary is empty, so no export file can be generated
 Solution: Click Reload (or Populate) on the Invoice Lines tab to rebuild Invoice Lines
 and Summary; if Summary stays empty, no line of the selected invoices matches the Type's
 product criteria
-""" % (
-                self.id,
+"""
+                )
+                % (self.id,)
             )
-            raise UserError(_(error_message))
+            raise UserError(error_message)
 
     # -------------------------------------------------------------------
     # Mandatory transactional model hooks

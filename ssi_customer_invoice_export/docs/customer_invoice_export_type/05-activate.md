@@ -1,6 +1,6 @@
 # Activate Customer Invoice Export Type
 
-> **Module:** ssi_customer_invoice_export\
+> **Module:** `ssi_customer_invoice_export`\
 > **Model:** `customer_invoice_export_type`\
 > **Menu:** Financial Accounting > Configuration > Customer Invoice Export Types\
 > **Actor:** user in group `Customer Invoice Export Type`\
@@ -18,7 +18,6 @@
 2. Enable the **Archived** filter in the search bar.
 3. Select one or more records to reactivate (check the checkbox).
 4. Click **Action** > **Unarchive**.
-5. Click **OK** to confirm.
 
 ## Post-Condition
 
