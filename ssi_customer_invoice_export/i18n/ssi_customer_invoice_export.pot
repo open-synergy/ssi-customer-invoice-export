@@ -14,6 +14,74 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: ssi_customer_invoice_export
+#: code:addons/ssi_customer_invoice_export/models/customer_invoice_export.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Confirming customer invoice export\n"
+"Database ID: %s\n"
+"Problem: Invoices is filled but Summary is empty, so no export file can be generated\n"
+"Solution: Click Reload (or Populate) on the Invoice Lines tab to rebuild Invoice Lines\n"
+"and Summary; if Summary stays empty, no line of the selected invoices matches the Type's\n"
+"product criteria\n"
+msgstr ""
+
+#. module: ssi_customer_invoice_export
+#: code:addons/ssi_customer_invoice_export/models/customer_invoice_export.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Confirming customer invoice export\n"
+"Database ID: %s\n"
+"Problem: Summary references invoice(s) not in Invoices: %s\n"
+"Solution: Click Populate to rebuild Invoice Lines and Summary from the current Invoices\n"
+msgstr ""
+
+#. module: ssi_customer_invoice_export
+#: code:addons/ssi_customer_invoice_export/models/customer_invoice_export.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Generating customer invoice export file\n"
+"Database ID: %s\n"
+"Problem: No summary rows to export\n"
+"Solution: Populate the document with qualifying invoices before queueing to done\n"
+msgstr ""
+
+#. module: ssi_customer_invoice_export
+#: code:addons/ssi_customer_invoice_export/models/customer_invoice_export.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Recreating customer invoice export file\n"
+"Database ID: %s\n"
+"Problem: Document status is not Done (current status: %s)\n"
+"Solution: This action is only available once the document has reached Done\n"
+msgstr ""
+
+#. module: ssi_customer_invoice_export
+#: code:addons/ssi_customer_invoice_export/models/customer_invoice_export.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Running export parser code\n"
+"Database ID: %s\n"
+"Problem: Parser code did not set `result` to a list of rows\n"
+"Solution: Fix the Parser Python Code on Type '%s' to assign a list of rows to `result`\n"
+msgstr ""
+
+#. module: ssi_customer_invoice_export
+#: code:addons/ssi_customer_invoice_export/models/customer_invoice_export.py:0
+#, python-format
+msgid ""
+"\n"
+"Context: Running export parser code\n"
+"Database ID: %s\n"
+"Problem: Parser code raised an error: %s\n"
+"Solution: Fix the Parser Python Code on Type '%s', then retry the queue job\n"
+msgstr ""
+
+#. module: ssi_customer_invoice_export
 #: model:ir.model.fields,field_description:ssi_customer_invoice_export.field_customer_invoice_export__name
 msgid "# Document"
 msgstr ""
