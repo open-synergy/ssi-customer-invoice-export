@@ -4,7 +4,7 @@
 
 {
     "name": "Customer Invoice Export",
-    "version": "14.0.2.11.2",
+    "version": "14.0.2.11.3",
     "website": "https://simetri-sinergi.id",
     "author": "OpenSynergy Indonesia, PT. Simetri Sinergi Indonesia",
     "contributors": [
