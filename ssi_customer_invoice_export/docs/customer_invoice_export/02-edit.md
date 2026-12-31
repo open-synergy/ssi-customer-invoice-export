@@ -1,9 +1,9 @@
 # Edit Customer Invoice Export
 
-> **Module:** ssi*customer_invoice_export\
+> **Module:** `ssi_customer_invoice_export`\
 > **Model:** `customer_invoice_export`\
 > **Menu:** Financial Accounting > Account Receivable > Customer Invoice Exports\
-> **Actor:** user in group \_Customer Invoice Export — User*\
+> **Actor:** user in group \_Customer Invoice Export — User\*\
 > **Requires:** `01-create`\
 > **Inline Actions:** `action_populate` (Populate), `action_rederive_summary` (Reload), `action_reload_policy_template`
 > (Reload Template Policy)

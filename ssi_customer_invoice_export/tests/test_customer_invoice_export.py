@@ -1954,3 +1954,38 @@ class TestCustomerInvoiceExport(YamlTransactionCase):
         export_doc.invalidate_cache()
 
         self.assertEqual(export_doc.state, "confirm")
+
+    def test_summary_display_name_shows_document_and_partner(self):
+        """Assert a Summary row is named after its document and partner.
+
+        Pure Python -- trigger P10 (L-09, L-10: fixture setup needs a
+        conditional search-or-create for the income account, which a
+        single EVAL: expression cannot express).
+        """
+        export_doc, _ctype = self._build_done_export_doc(
+            "DisplayName Product A", "DisplayName Partner", 120.0
+        )
+        summary = export_doc.summary_ids
+
+        self.assertEqual(
+            summary.display_name, "%s - DisplayName Partner" % export_doc.name
+        )
+
+    def test_summary_name_search_by_partner_and_document(self):
+        """Assert Summary rows are found by partner or document name.
+
+        Pure Python -- trigger P10 (L-09, L-10: fixture setup needs a
+        conditional search-or-create for the income account, which a
+        single EVAL: expression cannot express).
+        """
+        export_doc, _ctype = self._build_done_export_doc(
+            "NameSearch Product A", "NameSearch Partner", 130.0
+        )
+        summary = export_doc.summary_ids
+        summary_model = self.env["customer_invoice_export.summary"]
+
+        by_partner = summary_model.name_search("NameSearch Partner")
+        self.assertIn(summary.id, [row[0] for row in by_partner])
+        by_document = summary_model.name_search(export_doc.name)
+        self.assertIn(summary.id, [row[0] for row in by_document])
+        self.assertEqual(summary_model.name_search("No Such Summary Text"), [])

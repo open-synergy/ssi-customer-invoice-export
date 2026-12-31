@@ -1,10 +1,10 @@
 # Approve Customer Invoice Export
 
-> **Module:** ssi*customer_invoice_export\
+> **Module:** `ssi_customer_invoice_export`\
 > **Model:** `customer_invoice_export`\
 > **Menu:** Financial Accounting > Account Receivable > Customer Invoice Exports\
 > **Actor:** approver on the approval level that is currently pending (user in group \_Customer
-> Invoice Export — Validator*)\
+> Invoice Export — Validator\*)\
 > **State:** `confirm` → `queue_done`\
 > **Requires:** `04-confirm`
 

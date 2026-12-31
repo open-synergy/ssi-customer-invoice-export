@@ -91,6 +91,7 @@ odoo.define("ssi_customer_invoice_export.customer_invoice_export_type_tour", fun
                 {
                     content: "Click Generate Code",
                     trigger: ".o_statusbar_buttons button[name='action_generate_code']",
+                    extra_trigger: ".o_form_view",
                 },
                 {
                     // Gerbang: action_generate_code auto-save + tulis + muat
@@ -307,6 +308,7 @@ odoo.define("ssi_customer_invoice_export.customer_invoice_export_type_tour", fun
                 {
                     content: "Click Generate Code",
                     trigger: ".o_statusbar_buttons button[name='action_generate_code']",
+                    extra_trigger: ".o_form_view",
                 },
                 {
                     // Gerbang -- lihat catatan gerbang di tour create
@@ -550,19 +552,6 @@ odoo.define("ssi_customer_invoice_export.customer_invoice_export_type_tour", fun
                         // Assertion only.
                     },
                 },
-
-                // Flow 5 (IK text) -- "Click OK to confirm." Verified
-                // against Odoo 14.0 core
-                // (web/static/src/js/views/list/list_controller.js
-                // `_getActionMenuItems`): only the "Archive" action
-                // wraps its callback in `Dialog.confirm(...)`;
-                // "Unarchive" calls `_toggleArchiveState(false)`
-                // directly with no confirmation dialog. There is
-                // therefore no dialog step to add here -- this is the
-                // same known inaccuracy in the IK text already noted in
-                // ssi_customer_invoice's customer_invoice_type_tour.js
-                // and ssi_vendor_bill's vendor_bill_type_tour.js, out of
-                // scope for this tour-only change.
 
                 // Enabling/disabling the Archived filter re-opens the
                 // Filters dropdown -- selecting "Unarchive" above closed

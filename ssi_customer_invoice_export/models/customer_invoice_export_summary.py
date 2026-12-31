@@ -3,6 +3,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl).
 
 from odoo import api, fields, models
+from odoo.osv import expression
 
 
 class CustomerInvoiceExportSummary(models.Model):
@@ -85,6 +86,59 @@ class CustomerInvoiceExportSummary(models.Model):
             "amount actually still owed."
         ),
     )
+
+    def name_get(self):
+        """Name each row after its export document and its partner.
+
+        The model has no ``name`` field, so without this override rows
+        show up as ``customer_invoice_export.summary,<id>``.
+
+        :return: list of ``(id, "<export name> - <partner name>")`` tuples,
+            using ``/`` when the export document has no name
+        """
+        result = []
+        for record in self:
+            name = "%s - %s" % (
+                record.export_id.name or "/",
+                record.partner_id.name,
+            )
+            result.append((record.id, name))
+        return result
+
+    @api.model
+    def _name_search(
+        self, name, args=None, operator="ilike", limit=100, name_get_uid=None
+    ):
+        """Search rows by export document name or partner name.
+
+        Negative operators and empty input fall back to the standard
+        behaviour.
+
+        :param name: text typed by the user
+        :param args: additional search domain
+        :param operator: comparison operator used on both names
+        :param limit: maximum number of rows returned
+        :param name_get_uid: user id used to check access rights
+        :return: ids of the matching rows
+        """
+        if not name or operator in expression.NEGATIVE_TERM_OPERATORS:
+            return super()._name_search(
+                name,
+                args=args,
+                operator=operator,
+                limit=limit,
+                name_get_uid=name_get_uid,
+            )
+        domain = [
+            "|",
+            ("export_id.name", operator, name),
+            ("partner_id.name", operator, name),
+        ]
+        return self._search(
+            expression.AND([domain, args or []]),
+            limit=limit,
+            access_rights_uid=name_get_uid,
+        )
 
     @api.depends("line_ids", "line_ids.price_subtotal")
     def _compute_amount_total(self):
