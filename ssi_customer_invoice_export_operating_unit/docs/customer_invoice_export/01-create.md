@@ -1,6 +1,6 @@
 # Create Customer Invoice Export
 
-> **Module:** ssi_customer_invoice_export_operating_unit\
+> **Module:** `ssi_customer_invoice_export_operating_unit`\
 > **Extends:** ssi_customer_invoice_export — model `customer_invoice_export`, aksi `01-create`
 
 ## Additional Pre-Condition
